@@ -1,0 +1,31 @@
+<section class="task-list-page">
+    <header class="task-list-header">
+        <p class="eyebrow">Dashboard</p>
+        <h1>All Tasks</h1>
+        <p class="subtitle">Track what is done, what is pending, and what needs attention next.</p>
+    </header>
+
+    <div class="task-grid" role="list">
+        @for (task of taskService.tasks(); track task.id) {
+            <article class="task-card" role="listitem">
+                <div class="task-card-top">
+                    <span class="task-id">Task #{{ task.id }}</span>
+                    <span class="status-chip" [class.status-chip--done]="task.completed">
+                        {{ task.completed ? 'Done' : 'Open' }}
+                    </span>
+                </div>
+
+                <h3>
+                    <a [routerLink]="['/task', task.id]">{{ task.title }}</a>
+                </h3>
+
+                <p>{{ task.description }}</p>
+                <small>Created: {{ task.createdAt }}</small>
+
+                <div class="task-actions">
+                    <button type="button" class="delete-btn" (click)="deleteTask(task.id)">Delete</button>
+                </div>
+            </article>
+        }
+    </div>
+</section>

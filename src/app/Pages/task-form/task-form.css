@@ -1,0 +1,114 @@
+.task-form-page {
+	display: grid;
+	gap: 1rem;
+	animation: fade-slide 420ms ease;
+}
+
+.task-form-header {
+	background: rgba(255, 253, 247, 0.76);
+	border: 1px solid rgba(47, 122, 82, 0.14);
+	border-radius: var(--radius-xl);
+	box-shadow: var(--shadow-card);
+	padding: clamp(1rem, 2.3vw, 1.5rem);
+	display: grid;
+	gap: 0.45rem;
+}
+
+.task-form-header .eyebrow {
+	text-transform: uppercase;
+	letter-spacing: 0.13em;
+	font-size: 0.78rem;
+	font-weight: 700;
+	color: var(--brand);
+}
+
+.task-form-header p {
+	color: var(--text-subtle);
+}
+
+.task-form {
+	background: var(--surface);
+	border-radius: var(--radius-xl);
+	border: 1px solid rgba(47, 122, 82, 0.14);
+	box-shadow: var(--shadow-card);
+	padding: clamp(1rem, 2.6vw, 1.8rem);
+	display: grid;
+	gap: 1rem;
+}
+
+.field-block {
+	display: grid;
+	gap: 0.45rem;
+}
+
+label {
+	font-weight: 700;
+	color: var(--text-main);
+}
+
+input,
+textarea {
+	width: 100%;
+	border: 1.5px solid rgba(47, 122, 82, 0.28);
+	border-radius: var(--radius-md);
+	font: inherit;
+	color: var(--text-main);
+	background: #fff;
+	padding: 0.7rem 0.8rem;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea {
+	min-height: 120px;
+	resize: vertical;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+	outline: none;
+	border-color: var(--brand);
+	box-shadow: 0 0 0 4px rgba(47, 122, 82, 0.16);
+}
+
+.error-list {
+	display: grid;
+	gap: 0.1rem;
+}
+
+.error-list small {
+	color: var(--danger);
+	font-weight: 600;
+}
+
+button[type='submit'] {
+	justify-self: start;
+	border: none;
+	border-radius: 999px;
+	padding: 0.78rem 1.2rem;
+	font: inherit;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #f4faef;
+	background: linear-gradient(120deg, var(--brand-strong) 0%, var(--brand) 100%);
+	box-shadow: 0 10px 18px rgba(31, 93, 61, 0.22);
+	cursor: pointer;
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+button[type='submit']:hover,
+button[type='submit']:focus-visible {
+	transform: translateY(-2px);
+	box-shadow: 0 14px 20px rgba(31, 93, 61, 0.3);
+}
+
+@keyframes fade-slide {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}

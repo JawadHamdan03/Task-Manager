@@ -1,0 +1,40 @@
+@if (task(); as t) {
+  <section class="task-details-page">
+    <header class="task-details-header">
+      <p class="eyebrow">Details</p>
+      <h2>Task Details</h2>
+    </header>
+
+    <div class="task-details-card">
+      <h3>{{ t.title }}</h3>
+
+      <p class="description">
+        {{ t.description }}
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+        <span class="status-pill" [class.completed]="t.completed" [class.pending]="!t.completed">
+          {{ t.completed ? 'Completed' : 'Pending' }}
+        </span>
+      </p>
+
+      <p>
+        <strong>Created At:</strong>
+        {{ t.createdAt }}
+      </p>
+
+      <div class="details-actions">
+        <button type="button" class="delete-btn" (click)="deleteCurrentTask()">Delete Task</button>
+      </div>
+    </div>
+
+    <a class="back-link" routerLink="/">Back to Home</a>
+  </section>
+} @else {
+  <section class="task-not-found">
+    <h2>Task not found</h2>
+    <p>The selected task could not be loaded.</p>
+    <a class="back-link" routerLink="/">Back to Home</a>
+  </section>
+}
